@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nuevo pedido | Cumbre Café Tostado</title>
+</head>
+<body>
+<main>
+    <h1>Nuevo pedido</h1>
+
+    <p th:if="${#lists.isEmpty(productos)}">Aún no hay productos disponibles.</p>
+    <p th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <form th:unless="${#lists.isEmpty(productos)}"
+          th:action="@{/pedidos/nuevo}" th:object="${pedidoFormulario}" method="post">
+        <p>Para bebidas, elige tamaño y leche. El extra es opcional.</p>
+
+        <p th:if="${#fields.hasAnyErrors()}" role="alert">
+            Revisa que las cantidades sean números enteros y vuelve a intentarlo.
+        </p>
+
+        <fieldset th:each="linea, fila : *{lineas}">
+            <legend th:text="|Producto ${fila.count}|">Producto</legend>
+
+            <label>
+                Producto
+                <select th:field="*{lineas[__${fila.index}__].productoId}" required>
+                    <option value="">Selecciona un producto</option>
+                    <option th:each="producto : ${productos}" th:value="${producto.id}"
+                            th:text="|${producto.nombre} · S/ ${producto.precioBase}|"></option>
+                </select>
+            </label>
+
+            <label>
+                Cantidad
+                <input type="number" min="1" step="1" required
+                       th:field="*{lineas[__${fila.index}__].cantidad}">
+            </label>
+
+            <label>
+                Tamaño
+                <select th:field="*{lineas[__${fila.index}__].tamanoId}">
+                    <option value="">Sin selección</option>
+                    <option th:each="opcion : ${tamanos}" th:value="${opcion.id}"
+                            th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                </select>
+            </label>
+
+            <label>
+                Leche
+                <select th:field="*{lineas[__${fila.index}__].lecheId}">
+                    <option value="">Sin selección</option>
+                    <option th:each="opcion : ${leches}" th:value="${opcion.id}"
+                            th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                </select>
+            </label>
+
+            <label>
+                Extra
+                <select th:field="*{lineas[__${fila.index}__].extraId}">
+                    <option value="">Sin extra</option>
+                    <option th:each="opcion : ${extras}" th:value="${opcion.id}"
+                            th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                </select>
+            </label>
+
+            <button th:if="${fila.size > 1}" type="submit" name="quitar"
+                    th:value="${fila.index}" formnovalidate>Quitar línea
+            </button>
+        </fieldset>
+
+        <button type="submit" name="accion" value="agregar" formnovalidate>Agregar producto</button>
+        <button type="submit" name="accion" value="calcular">Calcular total</button>
+    </form>
+
+    <section th:if="${resumen}">
+        <h2>Resumen del pedido</h2>
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Precio unitario</th>
+                <th scope="col">Subtotal</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="linea : ${resumen.lineas()}">
+                <td th:text="${linea.producto().nombre}">Capuchino</td>
+                <td th:text="${linea.cantidad()}">1</td>
+                <td th:text="|S/ ${linea.precioUnitario()}|">S/ 9.50</td>
+                <td th:text="|S/ ${linea.subtotal()}|">S/ 9.50</td>
+            </tr>
+            </tbody>
+        </table>
+        <p><strong th:text="|Total: S/ ${resumen.total()}|">Total</strong></p>
+    </section>
+
+    <a th:href="@{/}">Volver al inicio</a>
+</main>
+</body>
+</html>

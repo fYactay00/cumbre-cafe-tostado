@@ -37,3 +37,16 @@
 - [x] Se probaron el registro, la edición, la disponibilidad y la eliminación en ambos listados.
 - [x] La aplicación muestra un aviso al intentar eliminar una categoría con productos asociados.
 - [x] Se puede volver al inicio desde los listados de categorías y productos.
+
+## Etapa 4 · Pedidos y Decorator
+
+- El formulario permite agregar y quitar líneas mediante Spring MVC.
+- El servidor consulta precios y recargos en MySQL, valida la disponibilidad y calcula los subtotales y el total.
+- Decorator aplica un recargo por cada opción elegida. Las bebidas requieren tamaño y leche, y admiten un extra opcional.
+- En esta etapa, el formulario muestra el resumen. El pedido y el pago se guardarán juntos en la etapa 5.
+
+### Verificación local
+
+- [x] Pasaron las 3 pruebas de Decorator y las 7 pruebas de cálculo y validación de líneas.
+- [x] El formulario calculó un pedido con varias líneas y actualizó el total después de quitar una.
+- [x] Una bebida sin tamaño mostró un error que identifica la línea.
