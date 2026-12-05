@@ -70,8 +70,20 @@
             </button>
         </fieldset>
 
+        <div>
+            <label>
+                Método de pago
+                <select th:field="*{metodoPago}">
+                    <option value="">Selecciona antes de guardar</option>
+                    <option value="EFECTIVO">Efectivo</option>
+                    <option value="TARJETA">Tarjeta</option>
+                </select>
+            </label>
+        </div>
+
         <button type="submit" name="accion" value="agregar" formnovalidate>Agregar producto</button>
         <button type="submit" name="accion" value="calcular">Calcular total</button>
+        <button type="submit" name="accion" value="guardar">Guardar pedido</button>
     </form>
 
     <section th:if="${resumen}">

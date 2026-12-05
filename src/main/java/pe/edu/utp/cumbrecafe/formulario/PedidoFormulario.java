@@ -1,5 +1,7 @@
 package pe.edu.utp.cumbrecafe.formulario;
 
+import pe.edu.utp.cumbrecafe.modelo.MetodoPago;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +15,16 @@ public class PedidoFormulario {
 
     public List<Linea> getLineas() {
         return lineas;
+    }
+
+    private MetodoPago metodoPago;
+
+    public MetodoPago getMetodoPago() {
+        return metodoPago;
+    }
+
+    public void setMetodoPago(MetodoPago metodoPago) {
+        this.metodoPago = metodoPago;
     }
 
     public static class Linea {

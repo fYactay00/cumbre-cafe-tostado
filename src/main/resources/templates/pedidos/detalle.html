@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|Pedido #${pedido.id()} · Cumbre Café Tostado|">Detalle del pedido</title>
+</head>
+<body>
+<main>
+    <h1 th:text="|Pedido #${pedido.id()}|">Pedido #1</h1>
+    <p th:if="${confirmacion}" th:text="${confirmacion}" role="status"></p>
+
+    <dl>
+        <dt>Fecha</dt>
+        <dd th:text="${#temporals.format(pedido.creadoEn(), 'dd/MM/yyyy HH:mm')}"></dd>
+        <dt>Estado</dt>
+        <dd th:text="${pedido.estado().etiqueta}"></dd>
+        <dt>Método de pago</dt>
+        <dd th:switch="${pedido.metodoPago()?.name()}">
+            <span th:case="'EFECTIVO'">Efectivo</span>
+            <span th:case="'TARJETA'">Tarjeta</span>
+            <span th:case="*">Sin registro</span>
+        </dd>
+    </dl>
+
+    <table>
+        <thead>
+        <tr>
+            <th scope="col">Producto</th>
+            <th scope="col">Personalización</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Precio unitario</th>
+            <th scope="col">Subtotal</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="linea : ${pedido.lineas()}">
+            <td th:text="${linea.producto()}"></td>
+            <td>
+                <span th:if="${linea.tamano() == null}">—</span>
+                <ul th:if="${linea.tamano() != null}">
+                    <li th:text="|Tamaño: ${linea.tamano()}|"></li>
+                    <li th:text="|Leche: ${linea.leche()}|"></li>
+                    <li th:if="${linea.extra() != null}" th:text="|Extra: ${linea.extra()}|"></li>
+                </ul>
+            </td>
+            <td th:text="${linea.cantidad()}"></td>
+            <td th:text="|S/ ${#numbers.formatDecimal(linea.precioUnitario(), 1, 2)}|"></td>
+            <td th:text="|S/ ${#numbers.formatDecimal(linea.subtotal(), 1, 2)}|"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><strong th:text="|Total: S/ ${#numbers.formatDecimal(pedido.total(), 1, 2)}|"></strong></p>
+    <a th:href="@{/pedidos}">Volver al historial</a>
+</main>
+</body>
+</html>

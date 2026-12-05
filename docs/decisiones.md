@@ -50,3 +50,17 @@
 - [x] Pasaron las 3 pruebas de Decorator y las 7 pruebas de cálculo y validación de líneas.
 - [x] El formulario calculó un pedido con varias líneas y actualizó el total después de quitar una.
 - [x] Una bebida sin tamaño mostró un error que identifica la línea.
+
+## Etapa 5 · Pago simulado e historial
+
+- Factory Method crea el registrador de pago en efectivo o con tarjeta.
+- El servidor recalcula los importes al guardar. El pedido, sus detalles y el pago se guardan en una sola transacción.
+- El historial muestra los pedidos del más reciente al más antiguo. El detalle muestra las personalizaciones, el método de pago y los importes guardados.
+
+### Verificación local
+
+- [x] Pasaron las dos pruebas de Factory Method.
+- [x] Se registraron pedidos en efectivo y con tarjeta en estado Pendiente.
+- [x] El historial y el detalle muestran los pedidos guardados.
+- [x] Cambiar el precio del catálogo conserva el importe del pedido anterior.
+- [x] El catálogo bloquea la eliminación de un producto que figura en un pedido.
