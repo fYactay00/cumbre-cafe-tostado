@@ -24,41 +24,13 @@ public class PedidoServicio {
     private final LineaPedidoServicio lineaPedidoServicio;
     private final PedidoRepositorio pedidoRepositorio;
     private final PagoRepositorio pagoRepositorio;
-    private final List<CreadorPago> creadoresPago;
 
     public PedidoServicio(LineaPedidoServicio lineaPedidoServicio,
                           PedidoRepositorio pedidoRepositorio,
-                          PagoRepositorio pagoRepositorio,
-                          List<CreadorPago> creadoresPago) {
+                          PagoRepositorio pagoRepositorio) {
         this.lineaPedidoServicio = lineaPedidoServicio;
         this.pedidoRepositorio = pedidoRepositorio;
         this.pagoRepositorio = pagoRepositorio;
-        this.creadoresPago = creadoresPago;
-    }
-
-    @Transactional
-    public Long guardar(List<SolicitudLinea> solicitudes, MetodoPago metodoPago) {
-        if (metodoPago == null) {
-            throw new IllegalArgumentException("Selecciona un método de pago.");
-        }
-
-        CreadorPago creador = creadoresPago.stream()
-                .filter(candidato -> candidato.metodo() == metodoPago)
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("El método de pago no está disponible."));
-
-        Resumen resumen = calcular(solicitudes);
-        LocalDateTime fecha = LocalDateTime.now().withNano(0);
-        Pedido pedido = new Pedido(fecha);
-
-        for (var linea : resumen.lineas()) {
-            pedido.agregarDetalle(linea.producto(), linea.cantidad(), linea.precioUnitario(),
-                    linea.tamano(), linea.leche(), linea.extra());
-        }
-
-        Pedido guardado = pedidoRepositorio.save(pedido);
-        pagoRepositorio.save(creador.registrar(guardado, fecha));
-        return guardado.getId();
     }
 
     public Resumen calcular(List<SolicitudLinea> solicitudes) {

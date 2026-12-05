@@ -15,7 +15,7 @@
 <body>
 <header class="barra-superior" th:fragment="navegacion">
     <div class="barra-contenido">
-        <a class="marca" th:href="@{/}">Cumbre Café Tostado</a>
+        <a class="marca" th:href="@{/}" th:text="${tienda.nombre}">Cumbre Café Tostado</a>
 
         <nav class="menu-principal" aria-label="Navegación principal">
             <a th:href="@{/categorias}">Categorías</a>

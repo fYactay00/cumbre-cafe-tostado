@@ -34,7 +34,7 @@
                     <option th:each="producto : ${productos}"
                             th:value="${producto.id}"
                             th:attr="data-bebida=${producto.bebida}"
-                            th:text="|${producto.nombre} · S/ ${producto.precioBase}|"></option>
+                            th:text="|${producto.nombre} · ${tienda.simboloMoneda} ${producto.precioBase}|"></option>
                 </select>
             </label>
 
@@ -52,7 +52,7 @@
                         <option th:each="opcion : ${tamanos}"
                                 th:value="${opcion.id}"
                                 th:attr="data-predeterminada=${opcion.nombre == 'Pequeño'}"
-                                th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                                th:text="|${opcion.nombre} (+ ${tienda.simboloMoneda} ${opcion.recargo})|"></option>
                     </select>
                 </label>
 
@@ -63,7 +63,7 @@
                         <option th:each="opcion : ${leches}"
                                 th:value="${opcion.id}"
                                 th:attr="data-predeterminada=${opcion.nombre == 'Entera'}"
-                                th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                                th:text="|${opcion.nombre} (+ ${tienda.simboloMoneda} ${opcion.recargo})|"></option>
                     </select>
                 </label>
 
@@ -73,7 +73,7 @@
                         <option value="">Sin extra</option>
                         <option th:each="opcion : ${extras}"
                                 th:value="${opcion.id}"
-                                th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                                th:text="|${opcion.nombre} (+ ${tienda.simboloMoneda} ${opcion.recargo})|"></option>
                     </select>
                 </label>
             </div>
@@ -126,13 +126,13 @@
                 <tr th:each="linea : ${resumen.lineas()}">
                     <td th:text="${linea.producto().nombre}">Capuchino</td>
                     <td th:text="${linea.cantidad()}">1</td>
-                    <td th:text="|S/ ${linea.precioUnitario()}|">S/ 9.50</td>
-                    <td th:text="|S/ ${linea.subtotal()}|">S/ 9.50</td>
+                    <td th:text="|${tienda.simboloMoneda} ${linea.precioUnitario()}|">S/ 9.50</td>
+                    <td th:text="|${tienda.simboloMoneda} ${linea.subtotal()}|">S/ 9.50</td>
                 </tr>
                 </tbody>
             </table>
         </div>
-        <p><strong th:text="|Total: S/ ${resumen.total()}|">Total</strong></p>
+        <p><strong th:text="|Total: ${tienda.simboloMoneda} ${resumen.total()}|">Total</strong></p>
     </section>
 
     <a th:href="@{/}">Volver al inicio</a>

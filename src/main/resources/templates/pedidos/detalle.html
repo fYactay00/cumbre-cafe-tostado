@@ -70,14 +70,14 @@
                     </ul>
                 </td>
                 <td th:text="${linea.cantidad()}"></td>
-                <td th:text="|S/ ${#numbers.formatDecimal(linea.precioUnitario(), 1, 2)}|"></td>
-                <td th:text="|S/ ${#numbers.formatDecimal(linea.subtotal(), 1, 2)}|"></td>
+                <td th:text="|${tienda.simboloMoneda} ${#numbers.formatDecimal(linea.precioUnitario(), 1, 2)}|"></td>
+                <td th:text="|${tienda.simboloMoneda} ${#numbers.formatDecimal(linea.subtotal(), 1, 2)}|"></td>
             </tr>
             </tbody>
         </table>
     </div>
 
-    <p><strong th:text="|Total: S/ ${#numbers.formatDecimal(pedido.total(), 1, 2)}|"></strong></p>
+    <p><strong th:text="|Total: ${tienda.simboloMoneda} ${#numbers.formatDecimal(pedido.total(), 1, 2)}|"></strong></p>
 
     <section aria-labelledby="titulo-notificaciones">
         <h2 id="titulo-notificaciones">Notificaciones</h2>

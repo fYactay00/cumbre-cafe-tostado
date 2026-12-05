@@ -2,6 +2,7 @@ package pe.edu.utp.cumbrecafe.patrones.observer;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+
 import pe.edu.utp.cumbrecafe.modelo.Notificacion;
 import pe.edu.utp.cumbrecafe.modelo.Pedido;
 import pe.edu.utp.cumbrecafe.repositorio.NotificacionRepositorio;
@@ -14,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
 import static pe.edu.utp.cumbrecafe.modelo.EstadoPedido.EN_PREPARACION;
 import static pe.edu.utp.cumbrecafe.modelo.EstadoPedido.PENDIENTE;
 

@@ -102,3 +102,20 @@
 - [x] Se comprobó la navegación, la legibilidad de los botones y el estado destacado.
 - [x] Se comprobó que cambiar a un producto que no es bebida oculta y limpia la personalización.
 - [x] Se recuperó un borrador con varias líneas y se verificó que desaparezca después de guardar.
+
+## Ampliación de patrones para la rúbrica
+
+| Tipo | Patrones | Uso en la aplicación |
+|---|---|---|
+| Creacional | Factory Method y Singleton | Creación de registradores de pago y configuración compartida de la tienda. |
+| Estructural | Decorator y Facade | Recargos de bebidas y registro de pedidos mediante una sola operación. |
+| Comportamiento | State y Observer | Validación de transiciones y registro de notificaciones. |
+
+- `ConfiguracionTienda` usa un constructor privado y una instancia estática. Las vistas leen de ella el nombre de la cafetería y el símbolo de la moneda.
+- `PedidoFacade.registrar` coordina el cálculo, la creación del pago y el guardado del pedido, sus detalles y el pago en una sola transacción.
+
+### Verificación
+
+- [ ] Maven ejecuta 23 pruebas sin fallos.
+- [ ] Se registró un pedido con tarjeta y el detalle mostró el método y el total correctos.
+- [ ] Al volver a Nuevo pedido tras guardar, el borrador quedó vacío.

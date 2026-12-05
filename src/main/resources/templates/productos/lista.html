@@ -32,7 +32,8 @@
             <tr th:each="producto : ${productos}">
                 <td th:text="${producto.nombre}">Café americano</td>
                 <td th:text="${producto.categoria.nombre}">Bebidas calientes</td>
-                <td th:text="|S/ ${#numbers.formatDecimal(producto.precioBase, 1, 2)}|">S/ 6.50</td>
+                <td th:text="|${tienda.simboloMoneda} ${#numbers.formatDecimal(producto.precioBase, 1, 2)}|">S/ 6.50
+                </td>
                 <td th:text="${!producto.disponible ? 'Agotado' :
                             (producto.categoria.disponible ? 'Disponible' : 'Categoría inactiva')}">
                     Disponible

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cumbre Café Tostado</title>
+    <title th:text="${tienda.nombre}">Cumbre Café Tostado</title>
     <th:block th:replace="~{fragmentos/comun :: estilos}"></th:block>
 </head>
 <body>
@@ -11,7 +11,7 @@
 
 <main class="inicio">
     <section class="inicio-portada" aria-labelledby="titulo-inicio">
-        <h1 id="titulo-inicio">Cumbre Café Tostado</h1>
+        <h1 id="titulo-inicio" th:text="${tienda.nombre}">Cumbre Café Tostado</h1>
         <p>Registra pedidos, personaliza bebidas y sigue su preparación.</p>
         <a class="boton boton-principal" th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
     </section>

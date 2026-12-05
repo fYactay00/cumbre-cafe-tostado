@@ -38,7 +38,7 @@
                     05/12/2026 10:00
                 </td>
                 <td th:text="${pedido.estado().etiqueta}">Pendiente</td>
-                <td th:text="|S/ ${#numbers.formatDecimal(pedido.total(), 1, 2)}|">S/ 10.50</td>
+                <td th:text="|${tienda.simboloMoneda} ${#numbers.formatDecimal(pedido.total(), 1, 2)}|">S/ 10.50</td>
             </tr>
             </tbody>
         </table>

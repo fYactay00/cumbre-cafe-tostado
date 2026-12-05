@@ -20,6 +20,7 @@ import pe.edu.utp.cumbrecafe.servicio.PedidoServicio;
 import pe.edu.utp.cumbrecafe.servicio.ProductoServicio;
 import pe.edu.utp.cumbrecafe.modelo.EstadoPedido;
 import pe.edu.utp.cumbrecafe.servicio.ServicioCambioEstado;
+import pe.edu.utp.cumbrecafe.patrones.facade.PedidoFacade;
 
 import java.util.NoSuchElementException;
 
@@ -31,13 +32,16 @@ public class PedidoController {
     private final OpcionBebidaRepositorio opciones;
     private final PedidoServicio pedidos;
     private final ServicioCambioEstado cambios;
+    private final PedidoFacade fachada;
 
     public PedidoController(ProductoServicio productos, OpcionBebidaRepositorio opciones,
-                            PedidoServicio pedidos, ServicioCambioEstado cambios) {
+                            PedidoServicio pedidos, ServicioCambioEstado cambios,
+                            PedidoFacade fachada) {
         this.productos = productos;
         this.opciones = opciones;
         this.pedidos = pedidos;
         this.cambios = cambios;
+        this.fachada = fachada;
     }
 
     @GetMapping("/nuevo")
@@ -88,7 +92,7 @@ public class PedidoController {
         }
 
         try {
-            Long pedidoId = pedidos.guardar(solicitudesDe(formulario), formulario.getMetodoPago());
+            Long pedidoId = fachada.registrar(solicitudesDe(formulario), formulario.getMetodoPago());
             redirectAttributes.addFlashAttribute("confirmacion", "Pedido #" + pedidoId + " registrado.");
             redirectAttributes.addFlashAttribute("pedidoGuardado", true);
             return "redirect:/pedidos/" + pedidoId;

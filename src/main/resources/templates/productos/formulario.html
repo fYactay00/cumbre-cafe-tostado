@@ -37,7 +37,9 @@
             </select>
         </div>
         <div>
-            <label for="precioBase">Precio base (S/)</label>
+            <label for="precioBase" th:text="|Precio base (${tienda.simboloMoneda})|">
+                Precio base (S/)
+            </label>
             <input id="precioBase" name="precioBase" type="text" inputmode="decimal"
                    th:value="${precioBase}" required>
         </div>
