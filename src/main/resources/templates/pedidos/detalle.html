@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="|Pedido #${pedido.id()} · Cumbre Café Tostado|">Detalle del pedido</title>
     <th:block th:replace="~{fragmentos/comun :: estilos}"></th:block>
+    <script th:if="${pedidoGuardado}" th:src="@{/js/pedido.js}"
+            data-pedido-guardado defer></script>
 </head>
 <body>
 <header th:replace="~{fragmentos/comun :: navegacion}"></header>
@@ -16,7 +18,13 @@
         <dt>Fecha</dt>
         <dd th:text="${#temporals.format(pedido.creadoEn(), 'dd/MM/yyyy HH:mm')}"></dd>
         <dt>Estado</dt>
-        <dd th:text="${pedido.estado().etiqueta}"></dd>
+        <dd>
+    <span class="estado-pedido"
+          th:classappend="|estado-pedido--${pedido.estado().name()}|"
+          th:text="${pedido.estado().etiqueta}">
+        Pendiente
+    </span>
+        </dd>
         <dt>Método de pago</dt>
         <dd th:switch="${pedido.metodoPago()?.name()}">
             <span th:case="'EFECTIVO'">Efectivo</span>
@@ -88,7 +96,7 @@
         </ul>
     </section>
 
-    <a th:href="@{/pedidos}">Volver al historial</a>
+    <a class="enlace-regreso" th:href="@{/pedidos}">Volver al historial</a>
 </main>
 </body>
 </html>

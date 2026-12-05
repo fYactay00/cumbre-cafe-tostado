@@ -270,3 +270,206 @@ time {
     color: var(--verde-medio);
     font-size: 0.875rem;
 }
+
+/* Enlaces con estilo de botón */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 0.2rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.boton-principal {
+    background: var(--verde-oscuro);
+    color: var(--fondo);
+}
+
+.boton-principal:hover {
+    background: var(--verde-medio);
+}
+
+.boton-secundario {
+    border-color: var(--verde-medio);
+    background: var(--fondo);
+    color: var(--verde-oscuro);
+}
+
+.boton-secundario:hover {
+    background: var(--borde);
+}
+
+/* Página de inicio */
+.inicio-portada {
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-inline-start: 4px solid var(--oliva);
+    background: var(--borde);
+}
+
+.inicio-portada h1 {
+    margin-bottom: 0.65rem;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+.inicio-portada p {
+    max-width: 36rem;
+    margin: 0 0 1.25rem;
+}
+
+.inicio-accesos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.inicio-acceso {
+    padding: 1.25rem;
+    border: 1px solid var(--borde);
+}
+
+.inicio-acceso h2 {
+    margin: 0;
+}
+
+.inicio-acceso p {
+    margin: 0.5rem 0 1rem;
+}
+
+.inicio-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Acciones de listados */
+.acciones-tabla {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.acciones-tabla form {
+    margin: 0;
+}
+
+.boton-compacto {
+    min-height: 2rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.boton-activar {
+    border-color: var(--verde-medio);
+    background: var(--verde-medio);
+    color: var(--fondo);
+}
+
+.boton-activar:hover {
+    border-color: var(--verde-oscuro);
+    background: var(--verde-oscuro);
+}
+
+.boton-desactivar {
+    border-color: var(--oliva);
+    background: var(--borde);
+    color: var(--texto);
+}
+
+.boton-desactivar:hover,
+.boton-discreto:hover {
+    border-color: var(--oliva);
+    background: var(--fondo);
+    color: var(--verde-oscuro);
+}
+
+.boton-discreto {
+    border-color: transparent;
+    background: transparent;
+    color: var(--verde-oscuro);
+}
+
+.enlace-regreso {
+    display: inline-block;
+    color: var(--verde-medio);
+    font-weight: 600;
+}
+
+/* Estado del pedido */
+.estado-pedido {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--oliva);
+    border-radius: 0.25rem;
+    background: var(--borde);
+    color: var(--verde-oscuro);
+    font-weight: 700;
+}
+
+.estado-pedido--EN_PREPARACION,
+.estado-pedido--LISTO {
+    border-color: var(--verde-medio);
+    background: var(--verde-medio);
+    color: var(--fondo);
+}
+
+.estado-pedido--ENTREGADO {
+    border-color: var(--verde-oscuro);
+    background: var(--verde-oscuro);
+    color: var(--fondo);
+}
+
+.estado-pedido--CANCELADO {
+    border-color: var(--oliva);
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* Formulario de pedido */
+.linea-pedido {
+    grid-template-columns: minmax(0, 1fr) 6rem;
+}
+
+.linea-pedido > label,
+.personalizacion-pedido > label {
+    min-width: 0;
+}
+
+.personalizacion-pedido {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+}
+
+.personalizacion-pedido[hidden] {
+    display: none;
+}
+
+.pedido-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@media (max-width: 30rem) {
+    .linea-pedido {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .linea-pedido input[type="number"] {
+        max-width: 6rem;
+    }
+}
+
+.linea-pedido button[hidden] {
+    display: none;
+}

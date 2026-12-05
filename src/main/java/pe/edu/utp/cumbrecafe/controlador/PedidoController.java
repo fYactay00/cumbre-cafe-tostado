@@ -42,6 +42,7 @@ public class PedidoController {
 
     @GetMapping("/nuevo")
     public String nuevo(@ModelAttribute("pedidoFormulario") PedidoFormulario formulario, Model model) {
+        model.addAttribute("restaurarBorrador", true);
         return mostrarFormulario(model);
     }
 
@@ -89,6 +90,7 @@ public class PedidoController {
         try {
             Long pedidoId = pedidos.guardar(solicitudesDe(formulario), formulario.getMetodoPago());
             redirectAttributes.addFlashAttribute("confirmacion", "Pedido #" + pedidoId + " registrado.");
+            redirectAttributes.addFlashAttribute("pedidoGuardado", true);
             return "redirect:/pedidos/" + pedidoId;
         } catch (IllegalArgumentException ex) {
             model.addAttribute("error", ex.getMessage());

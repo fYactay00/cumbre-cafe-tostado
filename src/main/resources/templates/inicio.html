@@ -3,13 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${nombreCafeteria}">Cafetería</title>
+    <title>Cumbre Café Tostado</title>
     <th:block th:replace="~{fragmentos/comun :: estilos}"></th:block>
 </head>
 <body>
 <header th:replace="~{fragmentos/comun :: navegacion}"></header>
-<main>
-    <h1 th:text="${nombreCafeteria}">Cafetería</h1>
+
+<main class="inicio">
+    <section class="inicio-portada" aria-labelledby="titulo-inicio">
+        <h1 id="titulo-inicio">Cumbre Café Tostado</h1>
+        <p>Registra pedidos, personaliza bebidas y sigue su preparación.</p>
+        <a class="boton boton-principal" th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
+    </section>
+
+    <div class="inicio-accesos">
+        <section class="inicio-acceso">
+            <h2>Pedidos</h2>
+            <p>Consulta los pedidos registrados y actualiza su estado.</p>
+            <a class="boton boton-secundario" th:href="@{/pedidos}">Ver historial</a>
+        </section>
+
+        <section class="inicio-acceso">
+            <h2>Catálogo</h2>
+            <p>Organiza las categorías y actualiza la disponibilidad de tus productos.</p>
+            <div class="inicio-enlaces">
+                <a class="boton boton-secundario" th:href="@{/productos}">Ver productos</a>
+                <a th:href="@{/categorias}">Ver categorías</a>
+            </div>
+        </section>
+    </div>
 </main>
 </body>
 </html>

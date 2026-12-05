@@ -11,7 +11,9 @@
 <main>
     <h1>Historial de pedidos</h1>
 
-    <p><a th:href="@{/pedidos/nuevo}">Nuevo pedido</a></p>
+    <p>
+        <a class="boton boton-principal" th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
+    </p>
     <p th:if="${#lists.isEmpty(pedidos)}">Aún no hay pedidos registrados.</p>
 
 
@@ -28,7 +30,9 @@
             <tbody>
             <tr th:each="pedido : ${pedidos}">
                 <td>
-                    <a th:href="@{/pedidos/{id}(id=${pedido.id()})}" th:text="|#${pedido.id()}|">#1</a>
+                    <a class="boton boton-secundario boton-compacto"
+                       th:href="@{/pedidos/{id}(id=${pedido.id()})}"
+                       th:text="|Ver #${pedido.id()}|">Ver #1</a>
                 </td>
                 <td th:text="${#temporals.format(pedido.creadoEn(), 'dd/MM/yyyy HH:mm')}">
                     05/12/2026 10:00
@@ -40,7 +44,7 @@
         </table>
     </div>
 
-    <a th:href="@{/}">Volver al inicio</a>
+    <a class="enlace-regreso" th:href="@{/}">Volver al inicio</a>
 </main>
 </body>
 </html>

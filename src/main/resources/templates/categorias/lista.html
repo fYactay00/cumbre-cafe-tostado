@@ -11,7 +11,9 @@
 <main>
     <h1>Categorías</h1>
     <p th:if="${error}" th:text="${error}" role="alert"></p>
-    <p><a th:href="@{/categorias/nueva}">Nueva categoría</a></p>
+    <p>
+        <a class="boton boton-principal" th:href="@{/categorias/nueva}">Nueva categoría</a>
+    </p>
 
     <p th:if="${#lists.isEmpty(categorias)}">Aún no hay categorías registradas.</p>
 
@@ -29,25 +31,29 @@
                 <td th:text="${categoria.nombre}">Bebidas</td>
                 <td th:text="${categoria.disponible ? 'Disponible' : 'No disponible'}">Disponible</td>
                 <td>
-                    <a th:href="@{/categorias/{id}/editar(id=${categoria.id})}">Editar</a>
+                    <div class="acciones-tabla">
+                        <a class="boton boton-secundario boton-compacto"
+                           th:href="@{/categorias/{id}/editar(id=${categoria.id})}">Editar</a>
 
-                    <form th:action="@{/categorias/{id}/disponibilidad(id=${categoria.id})}" method="post">
-                        <input type="hidden" name="disponible" th:value="${!categoria.disponible}">
-                        <button type="submit"
-                                th:text="${categoria.disponible ? 'Desactivar' : 'Activar'}">
-                            Cambiar disponibilidad
-                        </button>
-                    </form>
+                        <form th:action="@{/categorias/{id}/disponibilidad(id=${categoria.id})}" method="post">
+                            <input type="hidden" name="disponible" th:value="${!categoria.disponible}">
+                            <button class="boton boton-compacto" type="submit"
+                                    th:classappend="${categoria.disponible ? 'boton-desactivar' : 'boton-activar'}"
+                                    th:text="${categoria.disponible ? 'Desactivar' : 'Activar'}">
+                                Cambiar disponibilidad
+                            </button>
+                        </form>
 
-                    <form th:action="@{/categorias/{id}/eliminar(id=${categoria.id})}" method="post">
-                        <button type="submit">Eliminar</button>
-                    </form>
+                        <form th:action="@{/categorias/{id}/eliminar(id=${categoria.id})}" method="post">
+                            <button class="boton boton-discreto boton-compacto" type="submit">Eliminar</button>
+                        </form>
+                    </div>
                 </td>
             </tr>
             </tbody>
         </table>
     </div>
-    <a th:href="@{/}">Volver al inicio</a>
+    <a class="enlace-regreso" th:href="@{/}">Volver al inicio</a>
 </main>
 </body>
 </html>

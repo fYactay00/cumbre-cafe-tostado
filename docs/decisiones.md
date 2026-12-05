@@ -89,3 +89,16 @@
 - [ ] Maven ejecuta las 19 pruebas unitarias sin fallos.
 - [ ] Se probó el flujo completo desde el catálogo hasta el pago, el historial y las notificaciones.
 - [ ] El historial conserva los importes originales y MySQL protege los productos referenciados.
+
+### Ajustes posteriores a la verificación
+
+- La página de inicio da acceso directo a Nuevo pedido, Historial y Catálogo.
+- Los listados distinguen las acciones principales y secundarias. El detalle resalta el estado del pedido.
+- En Nuevo pedido, la personalización solo aparece para bebidas. El tamaño inicial es Pequeño y la leche inicial es Entera. El extra es opcional.
+- El borrador se guarda en `sessionStorage`. Se recupera al volver al formulario en la misma pestaña y se borra tras guardar el pedido correctamente en MySQL.
+
+### Verificación de los ajustes
+
+- [x] Se comprobó la navegación, la legibilidad de los botones y el estado destacado.
+- [x] Se comprobó que cambiar a un producto que no es bebida oculta y limpia la personalización.
+- [x] Se recuperó un borrador con varias líneas y se verificó que desaparezca después de guardar.

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Nuevo pedido | Cumbre Café Tostado</title>
     <th:block th:replace="~{fragmentos/comun :: estilos}"></th:block>
+    <script th:src="@{/js/pedido.js}" defer></script>
 </head>
 <body>
 <header th:replace="~{fragmentos/comun :: navegacion}"></header>
@@ -15,21 +16,24 @@
     <p th:if="${error}" th:text="${error}" role="alert"></p>
 
     <form th:unless="${#lists.isEmpty(productos)}"
-          th:action="@{/pedidos/nuevo}" th:object="${pedidoFormulario}" method="post">
+          th:action="@{/pedidos/nuevo}" th:object="${pedidoFormulario}" method="post"
+          th:attr="data-restaurar-borrador=${restaurarBorrador == true}">
         <p>Para bebidas, elige tamaño y leche. El extra es opcional.</p>
 
         <p th:if="${#fields.hasAnyErrors()}" role="alert">
             Revisa que las cantidades sean números enteros y vuelve a intentarlo.
         </p>
 
-        <fieldset th:each="linea, fila : *{lineas}">
+        <fieldset class="linea-pedido" data-linea-pedido th:each="linea, fila : *{lineas}">
             <legend th:text="|Producto ${fila.count}|">Producto</legend>
 
             <label>
                 Producto
-                <select th:field="*{lineas[__${fila.index}__].productoId}" required>
+                <select data-producto th:field="*{lineas[__${fila.index}__].productoId}" required>
                     <option value="">Selecciona un producto</option>
-                    <option th:each="producto : ${productos}" th:value="${producto.id}"
+                    <option th:each="producto : ${productos}"
+                            th:value="${producto.id}"
+                            th:attr="data-bebida=${producto.bebida}"
                             th:text="|${producto.nombre} · S/ ${producto.precioBase}|"></option>
                 </select>
             </label>
@@ -40,35 +44,44 @@
                        th:field="*{lineas[__${fila.index}__].cantidad}">
             </label>
 
-            <label>
-                Tamaño
-                <select th:field="*{lineas[__${fila.index}__].tamanoId}">
-                    <option value="">Sin selección</option>
-                    <option th:each="opcion : ${tamanos}" th:value="${opcion.id}"
-                            th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
-                </select>
-            </label>
+            <div class="personalizacion-pedido" data-personalizacion>
+                <label>
+                    Tamaño
+                    <select th:field="*{lineas[__${fila.index}__].tamanoId}">
+                        <option value="" hidden></option>
+                        <option th:each="opcion : ${tamanos}"
+                                th:value="${opcion.id}"
+                                th:attr="data-predeterminada=${opcion.nombre == 'Pequeño'}"
+                                th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                    </select>
+                </label>
 
-            <label>
-                Leche
-                <select th:field="*{lineas[__${fila.index}__].lecheId}">
-                    <option value="">Sin selección</option>
-                    <option th:each="opcion : ${leches}" th:value="${opcion.id}"
-                            th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
-                </select>
-            </label>
+                <label>
+                    Leche
+                    <select th:field="*{lineas[__${fila.index}__].lecheId}">
+                        <option value="" hidden></option>
+                        <option th:each="opcion : ${leches}"
+                                th:value="${opcion.id}"
+                                th:attr="data-predeterminada=${opcion.nombre == 'Entera'}"
+                                th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                    </select>
+                </label>
 
-            <label>
-                Extra
-                <select th:field="*{lineas[__${fila.index}__].extraId}">
-                    <option value="">Sin extra</option>
-                    <option th:each="opcion : ${extras}" th:value="${opcion.id}"
-                            th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
-                </select>
-            </label>
+                <label>
+                    Extra
+                    <select th:field="*{lineas[__${fila.index}__].extraId}">
+                        <option value="">Sin extra</option>
+                        <option th:each="opcion : ${extras}"
+                                th:value="${opcion.id}"
+                                th:text="|${opcion.nombre} (+ S/ ${opcion.recargo})|"></option>
+                    </select>
+                </label>
+            </div>
 
-            <button th:if="${fila.size > 1}" type="submit" name="quitar"
-                    th:value="${fila.index}" formnovalidate>Quitar línea
+            <button class="boton boton-discreto boton-compacto"
+                    type="submit" name="quitar" th:value="${fila.index}"
+                    th:attr="hidden=${fila.size == 1 ? 'hidden' : null}"
+                    formnovalidate>Quitar línea
             </button>
         </fieldset>
 
@@ -83,9 +96,17 @@
             </label>
         </div>
 
-        <button type="submit" name="accion" value="agregar" formnovalidate>Agregar producto</button>
-        <button type="submit" name="accion" value="calcular">Calcular total</button>
-        <button type="submit" name="accion" value="guardar">Guardar pedido</button>
+        <div class="pedido-acciones">
+            <button class="boton boton-secundario" type="submit"
+                    name="accion" value="agregar" formnovalidate>Agregar producto
+            </button>
+            <button class="boton boton-secundario" type="submit"
+                    name="accion" value="calcular">Calcular total
+            </button>
+            <button class="boton boton-principal" type="submit"
+                    name="accion" value="guardar">Guardar pedido
+            </button>
+        </div>
     </form>
 
     <section th:if="${resumen}">
