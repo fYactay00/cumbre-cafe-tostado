@@ -24,6 +24,10 @@ public class Categoria {
     protected Categoria() {
     }
 
+    public Categoria(String nombre) {
+        this.nombre = nombre;
+    }
+
     public Long getId() {
         return id;
     }
@@ -34,5 +38,13 @@ public class Categoria {
 
     public boolean isDisponible() {
         return disponible;
+    }
+
+    public void cambiarNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void cambiarDisponibilidad(boolean disponible) {
+        this.disponible = disponible;
     }
 }

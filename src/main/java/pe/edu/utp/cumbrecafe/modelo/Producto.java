@@ -39,6 +39,17 @@ public class Producto {
     protected Producto() {
     }
 
+    public Producto(Categoria categoria, String nombre, BigDecimal precioBase, boolean bebida) {
+        actualizarDatos(categoria, nombre, precioBase, bebida);
+    }
+
+    public void actualizarDatos(Categoria categoria, String nombre, BigDecimal precioBase, boolean bebida) {
+        this.categoria = categoria;
+        this.nombre = nombre;
+        this.precioBase = precioBase;
+        this.bebida = bebida;
+    }
+
     public Long getId() {
         return id;
     }
@@ -61,5 +72,9 @@ public class Producto {
 
     public boolean isDisponible() {
         return disponible;
+    }
+
+    public void cambiarDisponibilidad(boolean disponible) {
+        this.disponible = disponible;
     }
 }

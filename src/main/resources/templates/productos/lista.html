@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Productos | Cumbre Café Tostado</title>
+</head>
+<body>
+<main>
+    <h1>Productos</h1>
+    <p th:if="${error}" th:text="${error}" role="alert"></p>
+    <p><a th:href="@{/productos/nuevo}">Nuevo producto</a></p>
+
+    <p th:if="${#lists.isEmpty(productos)}">Aún no hay productos registrados.</p>
+
+    <table th:unless="${#lists.isEmpty(productos)}">
+        <thead>
+        <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Precio base</th>
+            <th scope="col">Disponibilidad</th>
+            <th scope="col">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="producto : ${productos}">
+            <td th:text="${producto.nombre}">Café americano</td>
+            <td th:text="${producto.categoria.nombre}">Bebidas calientes</td>
+            <td th:text="|S/ ${#numbers.formatDecimal(producto.precioBase, 1, 2)}|">S/ 6.50</td>
+            <td th:text="${!producto.disponible ? 'Agotado' :
+                            (producto.categoria.disponible ? 'Disponible' : 'Categoría inactiva')}">
+                Disponible
+            </td>
+            <td>
+                <a th:href="@{/productos/{id}/editar(id=${producto.id})}">Editar</a>
+
+                <form th:action="@{/productos/{id}/disponibilidad(id=${producto.id})}" method="post">
+                    <input type="hidden" name="disponible" th:value="${!producto.disponible}">
+                    <button type="submit"
+                            th:text="${producto.disponible ? 'Marcar como agotado' : 'Marcar como disponible'}">
+                        Cambiar disponibilidad
+                    </button>
+                </form>
+
+                <form th:action="@{/productos/{id}/eliminar(id=${producto.id})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/}">Volver al inicio</a>
+</main>
+</body>
+</html>

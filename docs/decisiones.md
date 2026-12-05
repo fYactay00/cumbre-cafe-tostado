@@ -25,3 +25,15 @@
 - [x] MySQL muestra siete tablas y ocho opciones de bebida.
 - [x] Spring Boot conecta con MySQL.
 - [x] Hibernate valida los mapeos de `Categoria` y `Producto` al arrancar.
+
+## Etapa 3 · Catálogo
+
+- Categorías y productos se pueden listar, registrar, editar, eliminar y cambiar de disponibilidad desde la web.
+- El listado de productos distingue entre un producto agotado y uno cuya categoría está inactiva.
+- MySQL protege las categorías con productos asociados y los productos con historial de pedidos. El bloqueo de productos se verificará cuando podamos registrar pedidos.
+
+### Verificación local
+
+- [x] Se probaron el registro, la edición, la disponibilidad y la eliminación en ambos listados.
+- [x] La aplicación muestra un aviso al intentar eliminar una categoría con productos asociados.
+- [x] Se puede volver al inicio desde los listados de categorías y productos.

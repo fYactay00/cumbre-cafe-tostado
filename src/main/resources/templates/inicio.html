@@ -8,6 +8,10 @@
 <body>
 <main>
     <h1 th:text="${nombreCafeteria}">Cafetería</h1>
+    <nav aria-label="Navegación principal">
+        <a th:href="@{/categorias}">Categorías</a>
+        <a th:href="@{/productos}">Productos</a>
+    </nav>
 </main>
 </body>
 </html>

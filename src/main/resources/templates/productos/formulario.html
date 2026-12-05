@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${productoId == null ? 'Nuevo producto' : 'Editar producto'}">Producto</title>
+</head>
+<body>
+<main>
+    <h1 th:text="${productoId == null ? 'Nuevo producto' : 'Editar producto'}">Producto</h1>
+
+    <p th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <p th:if="${#lists.isEmpty(categorias)}">
+        <a th:href="@{/categorias/nueva}">Registra una categoría</a> para poder agregar productos.
+    </p>
+
+    <form th:unless="${#lists.isEmpty(categorias)}"
+          th:action="${productoId == null} ? @{/productos} : @{/productos/{id}(id=${productoId})}"
+          method="post">
+        <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" maxlength="120"
+                   th:value="${nombre}" required>
+        </div>
+        <div>
+            <label for="categoriaId">Categoría</label>
+            <select id="categoriaId" name="categoriaId" required>
+                <option value="">Selecciona una categoría</option>
+                <option th:each="categoria : ${categorias}"
+                        th:value="${categoria.id}"
+                        th:text="${categoria.nombre}"
+                        th:selected="${categoria.id == categoriaId}">
+                </option>
+            </select>
+        </div>
+        <div>
+            <label for="precioBase">Precio base (S/)</label>
+            <input id="precioBase" name="precioBase" type="text" inputmode="decimal"
+                   th:value="${precioBase}" required>
+        </div>
+        <div>
+            <label>
+                <input name="bebida" type="checkbox" value="true" th:checked="${bebida}">
+                Es una bebida
+            </label>
+        </div>
+        <button type="submit">Guardar</button>
+    </form>
+
+    <a th:href="@{/productos}">Volver a productos</a>
+</main>
+</body>
+</html>

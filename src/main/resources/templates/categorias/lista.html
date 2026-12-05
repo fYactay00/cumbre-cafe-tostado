@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categorías | Cumbre Café Tostado</title>
+</head>
+<body>
+<main>
+    <h1>Categorías</h1>
+    <p th:if="${error}" th:text="${error}" role="alert"></p>
+    <p><a th:href="@{/categorias/nueva}">Nueva categoría</a></p>
+
+    <p th:if="${#lists.isEmpty(categorias)}">Aún no hay categorías registradas.</p>
+
+    <table th:unless="${#lists.isEmpty(categorias)}">
+        <thead>
+        <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Disponibilidad</th>
+            <th scope="col">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="categoria : ${categorias}">
+            <td th:text="${categoria.nombre}">Bebidas</td>
+            <td th:text="${categoria.disponible ? 'Disponible' : 'No disponible'}">Disponible</td>
+            <td>
+                <a th:href="@{/categorias/{id}/editar(id=${categoria.id})}">Editar</a>
+
+                <form th:action="@{/categorias/{id}/disponibilidad(id=${categoria.id})}" method="post">
+                    <input type="hidden" name="disponible" th:value="${!categoria.disponible}">
+                    <button type="submit"
+                            th:text="${categoria.disponible ? 'Desactivar' : 'Activar'}">
+                        Cambiar disponibilidad
+                    </button>
+                </form>
+
+                <form th:action="@{/categorias/{id}/eliminar(id=${categoria.id})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/}">Volver al inicio</a>
+</main>
+</body>
+</html>
