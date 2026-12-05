@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Nuevo pedido | Cumbre Café Tostado</title>
+    <th:block th:replace="~{fragmentos/comun :: estilos}"></th:block>
 </head>
 <body>
+<header th:replace="~{fragmentos/comun :: navegacion}"></header>
 <main>
     <h1>Nuevo pedido</h1>
 
@@ -88,24 +90,27 @@
 
     <section th:if="${resumen}">
         <h2>Resumen del pedido</h2>
-        <table>
-            <thead>
-            <tr>
-                <th scope="col">Producto</th>
-                <th scope="col">Cantidad</th>
-                <th scope="col">Precio unitario</th>
-                <th scope="col">Subtotal</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="linea : ${resumen.lineas()}">
-                <td th:text="${linea.producto().nombre}">Capuchino</td>
-                <td th:text="${linea.cantidad()}">1</td>
-                <td th:text="|S/ ${linea.precioUnitario()}|">S/ 9.50</td>
-                <td th:text="|S/ ${linea.subtotal()}|">S/ 9.50</td>
-            </tr>
-            </tbody>
-        </table>
+
+        <div class="tabla-desplazable" tabindex="0" role="region" aria-label="Resumen del pedido">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Precio unitario</th>
+                    <th scope="col">Subtotal</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="linea : ${resumen.lineas()}">
+                    <td th:text="${linea.producto().nombre}">Capuchino</td>
+                    <td th:text="${linea.cantidad()}">1</td>
+                    <td th:text="|S/ ${linea.precioUnitario()}|">S/ 9.50</td>
+                    <td th:text="|S/ ${linea.subtotal()}|">S/ 9.50</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
         <p><strong th:text="|Total: S/ ${resumen.total()}|">Total</strong></p>
     </section>
 

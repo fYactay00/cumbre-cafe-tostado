@@ -4,16 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${nombreCafeteria}">Cafetería</title>
+    <th:block th:replace="~{fragmentos/comun :: estilos}"></th:block>
 </head>
 <body>
+<header th:replace="~{fragmentos/comun :: navegacion}"></header>
 <main>
     <h1 th:text="${nombreCafeteria}">Cafetería</h1>
-    <nav aria-label="Navegación principal">
-        <a th:href="@{/categorias}">Categorías</a>
-        <a th:href="@{/productos}">Productos</a>
-        <a th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
-        <a th:href="@{/pedidos}">Historial de pedidos</a>
-    </nav>
 </main>
 </body>
 </html>

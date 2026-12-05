@@ -4,36 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Historial de pedidos | Cumbre Café Tostado</title>
+    <th:block th:replace="~{fragmentos/comun :: estilos}"></th:block>
 </head>
 <body>
+<header th:replace="~{fragmentos/comun :: navegacion}"></header>
 <main>
     <h1>Historial de pedidos</h1>
 
     <p><a th:href="@{/pedidos/nuevo}">Nuevo pedido</a></p>
     <p th:if="${#lists.isEmpty(pedidos)}">Aún no hay pedidos registrados.</p>
 
-    <table th:unless="${#lists.isEmpty(pedidos)}">
-        <thead>
-        <tr>
-            <th scope="col">Pedido</th>
-            <th scope="col">Fecha</th>
-            <th scope="col">Estado</th>
-            <th scope="col">Total</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="pedido : ${pedidos}">
-            <td>
-                <a th:href="@{/pedidos/{id}(id=${pedido.id()})}" th:text="|#${pedido.id()}|">#1</a>
-            </td>
-            <td th:text="${#temporals.format(pedido.creadoEn(), 'dd/MM/yyyy HH:mm')}">
-                05/12/2026 10:00
-            </td>
-            <td th:text="${pedido.estado().etiqueta}">Pendiente</td>
-            <td th:text="|S/ ${#numbers.formatDecimal(pedido.total(), 1, 2)}|">S/ 10.50</td>
-        </tr>
-        </tbody>
-    </table>
+
+    <div class="tabla-desplazable" tabindex="0" role="region" aria-label="Historial de pedidos">
+        <table th:unless="${#lists.isEmpty(pedidos)}">
+            <thead>
+            <tr>
+                <th scope="col">Pedido</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Total</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pedido : ${pedidos}">
+                <td>
+                    <a th:href="@{/pedidos/{id}(id=${pedido.id()})}" th:text="|#${pedido.id()}|">#1</a>
+                </td>
+                <td th:text="${#temporals.format(pedido.creadoEn(), 'dd/MM/yyyy HH:mm')}">
+                    05/12/2026 10:00
+                </td>
+                <td th:text="${pedido.estado().etiqueta}">Pendiente</td>
+                <td th:text="|S/ ${#numbers.formatDecimal(pedido.total(), 1, 2)}|">S/ 10.50</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 
     <a th:href="@{/}">Volver al inicio</a>
 </main>

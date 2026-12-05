@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cumbre Café Tostado</title>
+
+    <th:block th:fragment="estilos">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:wght@500;600;700&amp;display=swap">
+        <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    </th:block>
+</head>
+<body>
+<header class="barra-superior" th:fragment="navegacion">
+    <div class="barra-contenido">
+        <a class="marca" th:href="@{/}">Cumbre Café Tostado</a>
+
+        <nav class="menu-principal" aria-label="Navegación principal">
+            <a th:href="@{/categorias}">Categorías</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/pedidos}">Historial</a>
+            <a th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

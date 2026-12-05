@@ -77,3 +77,15 @@
 - [x] Las pruebas de Observer verifican la entrega a los suscriptores y los datos de la notificación.
 - [x] El detalle muestra una notificación por cada cambio y las conserva al recargar.
 - [x] El formulario de cambio desaparece al llegar a Entregado.
+
+## Etapa 7 · Diseño y verificación final
+
+- Las vistas comparten un menú fijo y un único archivo CSS con la paleta del proyecto, Fraunces y DM Sans.
+- La instalación se probó en una base MySQL separada, creada con el script del proyecto.
+
+### Verificación local
+
+- [ ] El script crea siete tablas y ocho opciones de bebida en una base limpia.
+- [ ] Maven ejecuta las 19 pruebas unitarias sin fallos.
+- [ ] Se probó el flujo completo desde el catálogo hasta el pago, el historial y las notificaciones.
+- [ ] El historial conserva los importes originales y MySQL protege los productos referenciados.

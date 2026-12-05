@@ -6,8 +6,10 @@
     <title th:text="${categoriaId == null ? 'Nueva categoría' : 'Editar categoría'}">
         Categoría
     </title>
+    <th:block th:replace="~{fragmentos/comun :: estilos}"></th:block>
 </head>
 <body>
+<header th:replace="~{fragmentos/comun :: navegacion}"></header>
 <main>
     <h1 th:text="${categoriaId == null ? 'Nueva categoría' : 'Editar categoría'}">
         Categoría
