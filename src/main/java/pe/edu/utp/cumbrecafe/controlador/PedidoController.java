@@ -18,6 +18,10 @@ import pe.edu.utp.cumbrecafe.modelo.TipoOpcionBebida;
 import pe.edu.utp.cumbrecafe.repositorio.OpcionBebidaRepositorio;
 import pe.edu.utp.cumbrecafe.servicio.PedidoServicio;
 import pe.edu.utp.cumbrecafe.servicio.ProductoServicio;
+import pe.edu.utp.cumbrecafe.modelo.EstadoPedido;
+import pe.edu.utp.cumbrecafe.servicio.ServicioCambioEstado;
+
+import java.util.NoSuchElementException;
 
 @Controller
 @RequestMapping("/pedidos")
@@ -26,12 +30,14 @@ public class PedidoController {
     private final ProductoServicio productos;
     private final OpcionBebidaRepositorio opciones;
     private final PedidoServicio pedidos;
+    private final ServicioCambioEstado cambios;
 
     public PedidoController(ProductoServicio productos, OpcionBebidaRepositorio opciones,
-                            PedidoServicio pedidos) {
+                            PedidoServicio pedidos, ServicioCambioEstado cambios) {
         this.productos = productos;
         this.opciones = opciones;
         this.pedidos = pedidos;
+        this.cambios = cambios;
     }
 
     @GetMapping("/nuevo")
@@ -121,6 +127,25 @@ public class PedidoController {
                         HttpStatus.NOT_FOUND, "Pedido no encontrado."));
 
         model.addAttribute("pedido", pedido);
+        model.addAttribute("destinos", cambios.destinosPermitidos(pedido.estado()));
+        model.addAttribute("notificaciones", cambios.listarNotificaciones(id));
         return "pedidos/detalle";
+    }
+
+    @PostMapping("/{id}/estado")
+    public String cambiarEstado(
+            @PathVariable Long id,
+            @RequestParam(name = "estado", required = false) EstadoPedido destino,
+            RedirectAttributes redirectAttributes) {
+        try {
+            cambios.cambiar(id, destino);
+            redirectAttributes.addFlashAttribute("confirmacion", "Estado actualizado.");
+        } catch (NoSuchElementException ex) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage(), ex);
+        } catch (IllegalArgumentException ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
+        }
+
+        return "redirect:/pedidos/" + id;
     }
 }

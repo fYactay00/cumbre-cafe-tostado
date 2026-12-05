@@ -17,6 +17,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import pe.edu.utp.cumbrecafe.patrones.state.MaquinaEstadosPedido;
+
 @Entity
 @Table(name = "pedidos")
 public class Pedido {
@@ -68,5 +70,10 @@ public class Pedido {
 
     public List<DetallePedido> getDetalles() {
         return List.copyOf(detalles);
+    }
+
+    public void cambiarEstado(EstadoPedido destino, MaquinaEstadosPedido maquina) {
+        maquina.validarTransicion(estado, destino);
+        estado = destino;
     }
 }

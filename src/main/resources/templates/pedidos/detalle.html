@@ -23,6 +23,20 @@
         </dd>
     </dl>
 
+    <p th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <form th:unless="${#lists.isEmpty(destinos)}"
+          th:action="@{/pedidos/{id}/estado(id=${pedido.id()})}" method="post">
+        <label for="estado">Nuevo estado</label>
+        <select id="estado" name="estado" required>
+            <option value="">Selecciona un estado</option>
+            <option th:each="destino : ${destinos}"
+                    th:value="${destino.name()}"
+                    th:text="${destino.etiqueta}"></option>
+        </select>
+        <button type="submit">Actualizar estado</button>
+    </form>
+
     <table>
         <thead>
         <tr>
@@ -52,6 +66,24 @@
     </table>
 
     <p><strong th:text="|Total: S/ ${#numbers.formatDecimal(pedido.total(), 1, 2)}|"></strong></p>
+
+    <section aria-labelledby="titulo-notificaciones">
+        <h2 id="titulo-notificaciones">Notificaciones</h2>
+
+        <p th:if="${#lists.isEmpty(notificaciones)}">Aún no hay cambios de estado.</p>
+
+        <ul th:unless="${#lists.isEmpty(notificaciones)}">
+            <li th:each="notificacion : ${notificaciones}">
+                <strong th:text="|${notificacion.estadoAnterior().etiqueta} → ${notificacion.estadoNuevo().etiqueta}|">
+                    Pendiente → En preparación
+                </strong>
+                <time th:datetime="${notificacion.creadaEn()}"
+                      th:text="${#temporals.format(notificacion.creadaEn(), 'dd/MM/yyyy HH:mm:ss')}">
+                </time>
+            </li>
+        </ul>
+    </section>
+
     <a th:href="@{/pedidos}">Volver al historial</a>
 </main>
 </body>

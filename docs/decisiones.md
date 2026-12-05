@@ -64,3 +64,16 @@
 - [x] El historial y el detalle muestran los pedidos guardados.
 - [x] Cambiar el precio del catálogo conserva el importe del pedido anterior.
 - [x] El catálogo bloquea la eliminación de un producto que figura en un pedido.
+
+## Etapa 6 · Estados y notificaciones
+
+- State define las transiciones permitidas. El servidor valida cada cambio y el detalle muestra los destinos válidos.
+- Observer publica el cambio y guarda una notificación con el estado anterior, el nuevo y la fecha.
+- La actualización y la notificación se guardan en la misma transacción. El detalle muestra las notificaciones de la más reciente a la más antigua.
+
+### Verificación local
+
+- [x] Las pruebas de State cubren los 25 pares posibles de estados.
+- [x] Las pruebas de Observer verifican la entrega a los suscriptores y los datos de la notificación.
+- [x] El detalle muestra una notificación por cada cambio y las conserva al recargar.
+- [x] El formulario de cambio desaparece al llegar a Entregado.
